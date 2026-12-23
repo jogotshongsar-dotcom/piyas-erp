@@ -49,11 +49,19 @@ tr:hover td{background:rgba(109,74,255,.07)}
 .ov{position:fixed;inset:0;background:rgba(10,15,34,.55);backdrop-filter:blur(6px);z-index:30;overflow:auto;padding:14px}
 .ov .card{max-width:640px;margin:auto;background:var(--bg0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{body{background:#fff!important}body>*:not(#inv){display:none!important}#inv{display:block!important;position:static;color:#000;padding:10px}#inv .ov{position:static;background:none;backdrop-filter:none;padding:0}#inv .card{border:0;box-shadow:none;background:#fff!important;color:#000;backdrop-filter:none}th{color:#333}.noprint{display:none}}
+@media print{
+  @page{margin:10mm}
+  html,body{background:#fff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body>*:not(#inv){display:none!important}
+  #inv{display:block!important;position:static;color:#000;padding:0;margin:0}
+  #inv .ov{position:static;background:none;backdrop-filter:none;padding:0;overflow:visible}
+  #inv .card,#inv .pro-inv{border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important;backdrop-filter:none;max-width:100%!important;padding:0!important;border-radius:0!important}
+  .noprint{display:none!important}
+}
 #auth-screen{display:none;min-height:100vh;padding:20px 14px;align-items:center;justify-content:center}
 #auth-screen.show{display:flex}
 body.auth-mode header,body.auth-mode nav,body.auth-mode main{display:none!important}
-.auth-card{width:100%;max-width:410px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--gb);border-radius:24px;padding:24px 22px;box-shadow:0 20px 50px rgba(40,30,110,.22)}
+.auth-card{width:100%;max-width:420px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--gb);border-radius:24px;padding:24px 22px;box-shadow:0 20px 50px rgba(40,30,110,.22)}
 .auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .auth-brand{display:flex;align-items:center;gap:10px}
 .auth-brand .logo{width:44px;height:44px;font-size:23px;border-radius:14px}
@@ -78,9 +86,52 @@ body.auth-mode header,body.auth-mode nav,body.auth-mode main{display:none!import
 .acct-bar b{display:block;font-size:14px}.acct-bar small{color:var(--mute);font-size:12px}
 .auth-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:8px;background:rgba(14,159,142,.15);color:var(--grn)}
 .auth-badge.loc{background:rgba(245,165,36,.18);color:var(--amb)}
+.pro-inv{max-width:760px!important;background:#ffffff!important;color:#111827!important;border:1px solid #d1d5db!important;border-radius:16px!important;padding:0!important;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.pro-inv .noprint{padding:12px 18px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.pro-body{padding:24px 26px}
+.pro-accent{height:7px;background:linear-gradient(90deg,#4f46e5,#0ea5e9,#0d9488)}
+.pro-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px solid #1e293b}
+.pro-shop h2{margin:0 0 4px;font-size:24px;font-weight:700;color:#0f172a;letter-spacing:.3px;line-height:1.15}
+.pro-shop p{margin:2px 0;font-size:13px;color:#334155;line-height:1.45}
+.pro-shop b{color:#0f172a}
+.pro-meta{text-align:right;min-width:170px}
+.pro-tag{display:inline-block;background:#0f172a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.8px;padding:5px 12px;border-radius:6px;margin-bottom:8px;text-transform:uppercase}
+.pro-meta div{font-size:13px;color:#334155;margin:2px 0}
+.pro-meta strong{color:#0f172a}
+.pro-bill{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:16px 0}
+.pro-bill small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b;letter-spacing:.5px;margin-bottom:3px}
+.pro-bill b{font-size:15px;color:#0f172a;display:block}
+.pro-bill span{font-size:13px;color:#475569;display:block;margin-top:2px}
+.pro-status{display:inline-block;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.pro-status.ok{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.pro-status.no{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.pro-inv table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+.pro-inv th{background:#0f172a;color:#fff!important;padding:9px 10px;font-weight:600;font-size:12.5px;border:1px solid #0f172a;white-space:nowrap}
+.pro-inv td{padding:9px 10px;border:1px solid #e2e8f0;color:#1e293b;white-space:normal}
+.pro-inv tbody tr:nth-child(even) td{background:#f8fafc}
+.pro-inv tr:hover td{background:#f1f5f9}
+.pro-sum-wrap{display:flex;justify-content:flex-end;margin-top:10px}
+.pro-sum{width:100%;max-width:290px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden}
+.pro-sum-row{display:flex;justify-content:space-between;padding:8px 13px;font-size:13.5px;border-bottom:1px solid #e2e8f0;color:#334155}
+.pro-sum-row:last-child{border-bottom:0}
+.pro-sum-row.tot{background:#f1f5f9;font-weight:700;font-size:15px;color:#0f172a}
+.pro-sum-row.paid{color:#166534;font-weight:600}
+.pro-sum-row.due{background:#fef2f2;color:#b91c1c;font-weight:700;font-size:14.5px}
+.pro-sum-row.due.zero{background:#f0fdf4;color:#166534}
+.pro-signs{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:46px;padding-top:6px}
+.pro-sign{text-align:center;font-size:12.5px;color:#475569}
+.pro-sign .ln{border-top:1px dashed #64748b;margin-bottom:6px;padding-top:6px;font-weight:700;color:#0f172a}
+.pro-sign small{display:block;font-size:11px;color:#64748b}
+.pro-foot{margin-top:20px;padding-top:10px;border-top:1px solid #e2e8f0;text-align:center;font-size:12px;color:#64748b}
+.pro-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.pro-kpi div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}
+.pro-kpi small{display:block;font-size:11px;color:#64748b;font-weight:600}
+.pro-kpi b{font-size:16px;color:#0f172a}
+.pro-kpi .g-txt{color:#166534}.pro-kpi .r-txt{color:#b91c1c}
+@media(max-width:520px){.pro-body{padding:16px 14px}.pro-meta{text-align:left}.pro-shop h2{font-size:20px}.pro-signs{gap:16px}.pro-kpi{grid-template-columns:1fr}}
 </style></head><body>
 <div id="auth-screen"></div>
-<header><div class="logo">P</div><h1>PIYAS ENTERPRISE<small id="hsub">ERP</small></h1><span class="st" id="st"></span><button class="btn s" onclick="toggleLang()" id="lb">EN</button><button class="btn s" onclick="logout()" id="lob" title="Logout">⏻</button></header>
+<header><div class="logo">P</div><h1><span id="hname">PIYAS ENTERPRISE</span><small id="hsub">ERP</small></h1><span class="st" id="st"></span><button class="btn s" onclick="toggleLang()" id="lb">EN</button><button class="btn s" onclick="logout()" id="lob" title="Logout">⏻</button></header>
 <nav id="nav"></nav><main id="app"></main><div id="inv"></div>
 <script>
 const D={dash:['ড্যাশবোর্ড','Dashboard'],prod:['পণ্য ও স্টক','Products & Stock'],sale:['বিক্রয়','Sales'],buy:['ক্রয়','Purchase'],party:['কাস্টমার/সাপ্লায়ার','Customers/Suppliers'],due:['বাকি/পাওনা','Dues'],cash:['ক্যাশ ও ব্যাংক','Cash & Bank'],rep:['রিপোর্ট','Reports'],set:['সেটিং ও ব্যাকআপ','Settings & Backup'],
@@ -93,7 +144,9 @@ inv:['ইনভয়েস','Invoice'],pdf:['PDF / প্রিন্ট','PDF 
 bk:['ব্যাকআপ ডাউনলোড','Download backup'],rs:['ব্যাকআপ রিস্টোর','Restore backup'],url:['ক্লাউড সিঙ্ক URL (Cloudflare Worker)','Cloud sync URL (Cloudflare Worker)'],syncnow:['এখনই সিঙ্ক','Sync now'],
 ok:['সংরক্ষিত হয়েছে','Saved'],nostock:['স্টক যথেষ্ট নয়','Not enough stock'],fill:['তথ্য পূরণ করুন','Fill required fields'],nolines:['কমপক্ষে একটি পণ্য যোগ করুন','Add at least one line'],sure:['নিশ্চিত?','Sure?'],
 off:['অফলাইন','Offline'],onl:['অনলাইন','Online'],synced:['সিঙ্ক হয়েছে','Synced'],pend:['সিঙ্ক বাকি','Sync pending'],hist:['ইতিহাস','History'],empty:['কিছু নেই','Nothing yet'],conv:['১ টন = ১০০০ কেজি','1 ton = 1000 kg'],lang1:['ভাষা','Language'],addr:['ঠিকানা','Address'],fullpaid:['পূর্ণ পরিশোধ','Fully paid'],notpaid:['বাকি আছে','Due'],totalbuy:['মোট টাকা','Total amount'],tqty:['মোট পরিমাণ','Total quantity'],details:['বিস্তারিত','Details'],item:['পণ্য','Product'],partyN:['পার্টি','Parties'],walkdue:['নাম ছাড়া বাকি — কাস্টমারের নাম দিন','Dues without a name — add customer'],needname:['বাকি থাকলে কাস্টমারের নাম দিন','Enter customer name when due remains'],newname:['নতুন পার্টির নাম','New party name'],
-login:['লগইন','Login'],signup:['সাইন আপ','Sign Up'],logout:['লগআউট','Logout'],email:['জিমেইল / ইমেইল','Gmail / Email'],pass:['পাসওয়ার্ড','Password'],cpass:['পাসওয়ার্ড নিশ্চিত করুন','Confirm password'],fname:['আপনার নাম / প্রতিষ্ঠানের নাম','Your name / Business name'],authSub:['আপনার অ্যাকাউন্টে লগইন করে হিসাব রাখুন','Sign in to manage your business'],noacct:['অ্যাকাউন্ট নেই?','Don\'t have an account?'],hasacct:['ইতিমধ্যে অ্যাকাউন্ট আছে?','Already have an account?'],badEmail:['সঠিক জিমেইল / ইমেইল দিন','Enter a valid Gmail / email'],shortPass:['পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','Password must be at least 6 characters'],pwMismatch:['পাসওয়ার্ড দুটি মিলছে না','Passwords do not match'],acctExists:['এই ইমেইলে আগেই অ্যাকাউন্ট আছে','An account with this email already exists'],badLogin:['ইমেইল বা পাসওয়ার্ড ভুল হয়েছে','Incorrect email or password'],cloudSet:['ক্লাউড সার্ভার সেটিংস (ঐচ্ছিক)','Cloud server settings (optional)'],cloudOn:['ক্লাউড অ্যাকাউন্ট মোড','Cloud account mode'],localOn:['লোকাল ডিভাইস মোড (অফলাইন)','Local device mode (offline)'],loggedAs:['লগইন আছেন','Logged in as'],logoutSure:['লগআউট করতে চান?','Log out of this account?'],srvErr:['সার্ভারে কানেক্ট করা যায়নি','Could not connect to server']};
+login:['লগইন','Login'],signup:['সাইন আপ','Sign Up'],logout:['লগআউট','Logout'],email:['জিমেইল / ইমেইল','Gmail / Email'],pass:['পাসওয়ার্ড','Password'],cpass:['পাসওয়ার্ড নিশ্চিত করুন','Confirm password'],fname:['আপনার নাম / প্রতিষ্ঠানের নাম','Your name / Business name'],authSub:['আপনার অ্যাকাউন্টে লগইন করে হিসাব রাখুন','Sign in to manage your business'],noacct:['অ্যাকাউন্ট নেই?','Don\'t have an account?'],hasacct:['ইতিমধ্যে অ্যাকাউন্ট আছে?','Already have an account?'],badEmail:['সঠিক জিমেইল / ইমেইল দিন','Enter a valid Gmail / email'],shortPass:['পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','Password must be at least 6 characters'],pwMismatch:['পাসওয়ার্ড দুটি মিলছে না','Passwords do not match'],acctExists:['এই ইমেইলে আগেই অ্যাকাউন্ট আছে','An account with this email already exists'],badLogin:['ইমেইল বা পাসওয়ার্ড ভুল হয়েছে','Incorrect email or password'],cloudSet:['ক্লাউড সার্ভার সেটিংস (ঐচ্ছিক)','Cloud server settings (optional)'],cloudOn:['ক্লাউড অ্যাকাউন্ট মোড','Cloud account mode'],localOn:['লোকাল ডিভাইস মোড (অফলাইন)','Local device mode (offline)'],loggedAs:['লগইন আছেন','Logged in as'],logoutSure:['লগআউট করতে চান?','Log out of this account?'],srvErr:['সার্ভারে কানেক্ট করা যায়নি','Could not connect to server'],
+shopInfo:['দোকানের তথ্য','Shop Information'],shopSub:['ইনভয়েস ও প্রিন্ট কপির জন্য আপনার দোকানের তথ্য দিন','Enter your shop details for invoices & printed copies'],shopName:['দোকানের নাম','Shop / Business Name'],propName:['প্রোপ্রাইটর / মালিকের নাম','Proprietor Name'],shopMobile:['মোবাইল নম্বর','Mobile Number'],shopLoc:['ঠিকানা / লোকেশন','Location / Address'],confirmStart:['নিশ্চিত করুন ও শুরু করুন','Confirm & Start'],shopSaved:['দোকানের তথ্য সংরক্ষিত হয়েছে','Shop information saved'],
+propLbl:['প্রোপ্রাইটর','Proprietor'],mobLbl:['মোবাইল','Mobile'],billTo:['ক্রেতার বিবরণ','Bill To'],invNo:['ইনভয়েস নং','Invoice No'],cashMemo:['ক্যাশ মেমো / ইনভয়েস','Invoice / Cash Memo'],custSign:['ক্রেতার স্বাক্ষর','Customer Signature'],authSign:['বিক্রেতার স্বাক্ষর','Authorized Signature'],thanks:['আমাদের সাথে ব্যবসা করার জন্য ধন্যবাদ!','Thank you for your business!'],stmt:['পার্টি স্টেটমেন্ট','Account Statement'],payType:['পেমেন্ট','Payment']};
 const AUTH_USERS_KEY='piyas_users',AUTH_SESSION_KEY='piyas_session',CLOUD_URL_KEY='piyas_cloud_url';
 const getLang=()=>localStorage.getItem('piyas_lang')||(db&&db.set&&db.set.lang)||'bn';
 const t=k=>(D[k]||[k,k])[getLang()=='en'?1:0];
@@ -270,10 +323,63 @@ async function submitAuth(ev){
     authBusy=false;showAuthScreen();
   }
 }
-function enterApp(){
+function getShop(){
+  const s=(db&&db.set&&db.set.shop)||{};
+  return{name:s.name||'',prop:s.prop||'',phone:s.phone||'',addr:s.addr||'',done:!!s.done};
+}
+function showShopSetup(){
+  document.body.classList.add('auth-mode');
+  const box=$('#auth-screen');box.classList.add('show');
+  const s=getShop();
+  document.documentElement.lang=getLang();
+  box.innerHTML=`<div class="auth-card">
+    <div class="auth-top">
+      <div class="auth-brand"><div class="logo">🏪</div><div><h2>${t('shopInfo')}</h2><small>${t('shopSub')}</small></div></div>
+      <button class="btn o s" onclick="toggleLang()">${getLang()=='bn'?'EN':'বাং'}</button>
+    </div>
+    <div class="auth-err ${authErr?'show':''}" id="auth-err">${esc(authErr)}</div>
+    <form onsubmit="saveShopSetup(event)">
+      <div class="auth-field"><label>${t('shopName')} *</label><input id="sh-name" type="text" value="${esc(s.name||session?.name||'')}" placeholder="e.g. PIYAS ENTERPRISE" required></div>
+      <div class="auth-field"><label>${t('propName')} *</label><input id="sh-prop" type="text" value="${esc(s.prop||'')}" placeholder="e.g. Md. Piyas" required></div>
+      <div class="auth-field"><label>${t('shopMobile')} *</label><input id="sh-phone" type="tel" value="${esc(s.phone||'')}" placeholder="01XXXXXXXXX" required></div>
+      <div class="auth-field"><label>${t('shopLoc')} *</label><input id="sh-addr" type="text" value="${esc(s.addr||'')}" placeholder="Market, Road, City" required></div>
+      <button class="btn auth-submit" type="submit">${t('confirmStart')}</button>
+    </form>
+    <div class="auth-foot"><a onclick="logout()">${t('logout')}</a></div>
+  </div>`;
+}
+function saveShopSetup(ev){
+  ev.preventDefault();
+  const name=v('sh-name').trim(),prop=v('sh-prop').trim(),phone=v('sh-phone').trim(),addr=v('sh-addr').trim();
+  if(!name||!prop||!phone||!addr){authErr=t('fill');return showShopSetup()}
+  db.set=db.set||{};
+  db.set.shop={name,prop,phone,addr,done:true};
+  authErr='';
+  save();
+  toast(t('shopSaved'));
   document.body.classList.remove('auth-mode');
   $('#auth-screen').classList.remove('show');
+  tab='dash';cart={s:[],p:[]};
+  render();
+}
+function saveShopSettings(){
+  const name=v('ss-name').trim(),prop=v('ss-prop').trim(),phone=v('ss-phone').trim(),addr=v('ss-addr').trim();
+  if(!name||!prop||!phone||!addr)return toast(t('fill'));
+  db.set=db.set||{};
+  db.set.shop={name,prop,phone,addr,done:true};
+  save();render();toast(t('shopSaved'));
+}
+function enterApp(){
   loadUserDb(session.email);
+  const sh=getShop();
+  if(!sh.done){
+    authErr='';
+    showShopSetup();
+    pull();
+    return;
+  }
+  document.body.classList.remove('auth-mode');
+  $('#auth-screen').classList.remove('show');
   tab='dash';cart={s:[],p:[]};
   render();pull();
 }
@@ -294,15 +400,22 @@ function toggleLang(){
   const next=getLang()=='bn'?'en':'bn';
   localStorage.setItem('piyas_lang',next);
   db.set.lang=next;
-  if(session){save();render()}else showAuthScreen();
+  if(!session)showAuthScreen();
+  else if(!getShop().done)showShopSetup();
+  else{save();render()}
 }
 const IC={dash:'📊',prod:'📦',sale:'🛒',buy:'🚚',party:'👥',due:'💰',cash:'🏦',rep:'📈',set:'⚙️'};
 const TABS=['dash','prod','sale','buy','party','due','cash','rep','set'];
 function render(){
   if(!session)return showAuthScreen();
+  if(!getShop().done)return showShopSetup();
+  const sh=getShop();
+  document.body.classList.remove('auth-mode');
+  $('#auth-screen').classList.remove('show');
   document.documentElement.lang=db.set.lang;
   $('#lb').textContent=db.set.lang=='bn'?'EN':'বাং';
-  const hs=$('#hsub');if(hs)hs.textContent=session.name||session.email||'ERP';
+  const hn=$('#hname');if(hn)hn.textContent=sh.name||'PIYAS ENTERPRISE';
+  const hs=$('#hsub');if(hs)hs.textContent=sh.prop?(t('propLbl')+': '+sh.prop):(session.name||session.email||'ERP');
   $('#nav').innerHTML=TABS.map(k=>`<button class="${k==tab?'a':''}" onclick="go('${k}')"><span>${IC[k]}</span><em>${t(k=='party'?'partyN':k)}</em></button>`).join('');
   $('#app').innerHTML=V[tab]();if(tab=='sale'||tab=='buy')fillPrice(tab=='sale'?'s':'p');badge()
 }
@@ -358,11 +471,58 @@ if(sale)for(const l of c){if(sum(c.filter(x=>x.pid==l.pid),x=>x.base)>P(l.pid).s
 const tot=sum(c,l=>l.total);let pid=v(k+'p');const nn=v(k+'nn').trim(),pd0=Math.min(tot,+v(k+'pd')||0);if(!pid&&pd0<tot-0.005&&!nn)return toast(t('needname'));if(!pid&&nn){let pp=db.parties.find(x=>x.type==(sale?'c':'s')&&x.name.toLowerCase()==nn.toLowerCase());if(!pp){pp={id:uid(),name:nn,phone:v(k+'np'),addr:v(k+'na'),type:sale?'c':'s'};db.parties.push(pp)}pid=pp.id}const o={id:uid(),no:(sale?'INV-':'PUR-')+String(L.length+1).padStart(4,'0'),date:v(k+'d'),pid:pid,acct:v(k+'a'),items:c.map(l=>({...l})),total:tot,paid:Math.min(tot,+v(k+'pd')||0),mode:sale?v('sm'):''};
 c.forEach(l=>{const p=P(l.pid);p.stock+=sale?-l.base:l.base;if(!sale&&l.qty)p.bp=l.total/l.base});
 L.push(o);cart[k]=[];save();toast(t('ok'));render();if(sale)invoice(o.id)}
-function invoice(id){const s=db.sales.find(x=>x.id==id),p=Q(s.pid);
-$('#inv').innerHTML=`<div class="ov"><div class="card"><div class="noprint" style="text-align:right"><button class="btn" onclick="print()">${t('pdf')}</button> <button class="btn o" onclick="$('#inv').style.display='none'">${t('close')}</button></div>
-<h2 style="font-size:20px;text-align:center">PIYAS ENTERPRISE</h2><div style="text-align:center">${t('inv')} ${s.no} · ${s.date}</div><p>${t('party1')}: ${esc(p?.name||t('walk'))} ${esc(p?.phone||'')}<br>${p&&p.addr?t('addr')+': '+esc(p.addr):''}</p>
-<table><tr><th>${t('name')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('total')}</th></tr>${s.items.map(i=>`<tr><td>${esc(P(i.pid)?.name)}</td><td class="n">${N(i.qty)} ${i.unit}</td><td class="n">${F(i.price)}</td><td class="n">${F(i.total)}</td></tr>`).join('')}
-<tr><th colspan="3" class="n">${t('total')}</th><th class="n">${F(s.total)}</th></tr><tr><td colspan="3" class="n">${t('paid')}</td><td class="n">${F(s.paid)}</td></tr><tr><td colspan="3" class="n">${t('dueamt')}</td><td class="n">${F(s.total-s.paid)}</td></tr></table></div></div>`;$('#inv').style.display='block'}
+function proHeader(tag,metaHtml){
+  const sh=getShop();
+  const sName=sh.name||'PIYAS ENTERPRISE';
+  return `<div class="pro-accent"></div><div class="pro-body">
+  <div class="pro-head">
+    <div class="pro-shop">
+      <h2>${esc(sName)}</h2>
+      ${sh.prop?`<p><b>${t('propLbl')}:</b> ${esc(sh.prop)}</p>`:''}
+      ${sh.phone?`<p><b>${t('mobLbl')}:</b> ${esc(sh.phone)}</p>`:''}
+      ${sh.addr?`<p><b>${t('addr')}:</b> ${esc(sh.addr)}</p>`:''}
+    </div>
+    <div class="pro-meta">
+      <div class="pro-tag">${tag}</div>
+      ${metaHtml}
+    </div>
+  </div>`;
+}
+function proFooter(){
+  const sh=getShop();
+  return `<div class="pro-signs">
+    <div class="pro-sign"><div class="ln">${t('custSign')}</div></div>
+    <div class="pro-sign"><div class="ln">${t('authSign')}</div><small>${esc(sh.prop||sh.name||'PIYAS ENTERPRISE')}</small></div>
+  </div>
+  <div class="pro-foot">${t('thanks')}</div></div>`;
+}
+function invoice(id){
+  const s=db.sales.find(x=>x.id==id),p=Q(s.pid);
+  const due=Math.max(0,(s.total||0)-(s.paid||0));
+  const full=due<=0.005;
+  const meta=`<div>${t('invNo')}: <strong>${esc(s.no)}</strong></div>
+    <div>${t('date')}: <strong>${esc(s.date)}</strong></div>
+    <div>${t('mode')}: <strong>${t(s.mode=='wholesale'?'whole':'retail')}</strong> · <strong>${t(s.acct=='bank'?'bank':'cashA')}</strong></div>`;
+  $('#inv').innerHTML=`<div class="ov"><div class="card pro-inv">
+    <div class="noprint"><button class="btn" onclick="print()">🖨 ${t('pdf')}</button> <button class="btn o" onclick="$('#inv').style.display='none'">${t('close')}</button></div>
+    ${proHeader(t('cashMemo'),meta)}
+    <div class="pro-bill">
+      <div><small>${t('billTo')}</small><b>${esc(p?.name||t('walk'))}</b>${p?.phone?`<span>${t('mobLbl')}: ${esc(p.phone)}</span>`:''}${p?.addr?`<span>${t('addr')}: ${esc(p.addr)}</span>`:''}</div>
+      <div><span class="pro-status ${full?'ok':'no'}">${full?t('fullpaid'):t('notpaid')}</span></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:36px;text-align:center">#</th><th>${t('item')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('total')}</th></tr></thead>
+      <tbody>${s.items.map((i,idx)=>`<tr><td style="text-align:center">${idx+1}</td><td><b>${esc(P(i.pid)?.name)}</b></td><td class="n">${N(i.qty)} ${i.unit.toUpperCase()}</td><td class="n">${F(i.price)}</td><td class="n"><b>${F(i.total)}</b></td></tr>`).join('')}</tbody>
+    </table>
+    <div class="pro-sum-wrap"><div class="pro-sum">
+      <div class="pro-sum-row tot"><span>${t('total')}</span><span>${F(s.total)}</span></div>
+      <div class="pro-sum-row paid"><span>${t('paid')}</span><span>${F(s.paid)}</span></div>
+      <div class="pro-sum-row due ${full?'zero':''}"><span>${t('dueamt')}</span><span>${F(due)}</span></div>
+    </div></div>
+    ${proFooter()}
+  </div></div>`;
+  $('#inv').style.display='block';
+}
 V.party=()=>`<div class="card"><h2>${t('party')}</h2><div class="f"><div><label>${t('name')}</label><input id="qn"></div><div><label>${t('phone')}</label><input id="qp"></div><div><label>${t('addr')}</label><input id="qa"></div>
 <div><label>${t('mode')}</label><select id="qt"><option value="c">${t('cust')}</option><option value="s">${t('supp')}</option></select></div></div><button class="btn" onclick="saveParty()">${t('save')}</button></div>
 <div class="card tw"><table><tr><th>${t('name')}</th><th>${t('addr')}</th><th>${t('phone')}</th><th>${t('mode')}</th><th class="n">${t('totalbuy')}</th><th>${t('tqty')}</th><th class="n">${t('paid')}</th><th class="n">${t('dueamt')}</th><th></th><th></th></tr>${db.parties.map(partyRow).join('')||`<tr><td>${t('empty')}</td></tr>`}</table></div>`;
@@ -371,8 +531,28 @@ function pstat(p){const L=(p.type=='c'?db.sales:db.purchases).filter(s=>s.pid==p
 function qtyStr(u){return[u.ton&&N(u.ton)+' TON',u.kg&&N(u.kg)+' KG',u.pcs&&N(u.pcs)+' PCS'].filter(Boolean).join(' · ')||'-'}
 function badge2(s){return s.L.length?`<span class="bd ${s.full?'ok':'no'}">${t(s.full?'fullpaid':'notpaid')}</span>`:'-'}
 function partyRow(p){const s=pstat(p);return `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.addr)}</td><td>${esc(p.phone)}</td><td>${t(p.type=='c'?'cust':'supp')}</td><td class="n">${F(s.tot)}</td><td>${qtyStr(s.u)}</td><td class="n grn">${F(s.paid)}</td><td class="n red">${F(s.due)}</td><td>${badge2(s)}</td><td><button class="btn o s" onclick="partyView('${p.id}')">${t('details')}</button> <button class="btn r s" onclick="delParty('${p.id}')">${t('del')}</button></td></tr>`}
-function partyView(id){const p=Q(id),s=pstat(p);const rows=s.L.map(x=>x.items.map((i,j)=>`<tr><td>${j?'':x.date}</td><td>${j?'':x.no}</td><td>${esc(P(i.pid)?.name)}</td><td class="n">${N(i.qty)} ${i.unit.toUpperCase()}</td><td class="n">${F(i.total)}</td><td class="n">${j?'':F(x.paid)}</td><td class="n red">${j?'':F(x.total-x.paid)}</td></tr>`).join('')).join('');
-$('#inv').innerHTML=`<div class="ov"><div class="card"><div class="noprint" style="text-align:right"><button class="btn" onclick="print()">${t('pdf')}</button> <button class="btn o" onclick="$('#inv').style.display='none'">${t('close')}</button></div><h2 style="font-size:20px">${esc(p.name)} ${badge2(s)}</h2><div>${t('addr')}: <b>${esc(p.addr||'-')}</b> · ${t('phone')}: ${esc(p.phone||'-')}</div><div class="g" style="margin:10px 0"><div class="k"><small>${t('totalbuy')}</small><b>${F(s.tot)}</b></div><div class="k"><small>${t('paid')}</small><b>${F(s.paid)}</b></div><div class="k"><small>${t('dueamt')}</small><b>${F(s.due)}</b></div></div><p>${t('tqty')}: <b>${qtyStr(s.u)}</b></p><div class="tw"><table><tr><th>${t('date')}</th><th>${t('inv')}</th><th>${t('item')}</th><th class="n">${t('qty')}</th><th class="n">${t('total')}</th><th class="n">${t('paid')}</th><th class="n">${t('dueamt')}</th></tr>${rows||`<tr><td>${t('empty')}</td></tr>`}</table></div></div></div>`;$('#inv').style.display='block'}
+function partyView(id){
+  const p=Q(id),s=pstat(p);
+  const rows=s.L.map(x=>x.items.map((i,j)=>`<tr><td>${j?'':x.date}</td><td>${j?'':x.no}</td><td>${esc(P(i.pid)?.name)}</td><td class="n">${N(i.qty)} ${i.unit.toUpperCase()}</td><td class="n">${F(i.total)}</td><td class="n">${j?'':F(x.paid)}</td><td class="n" style="color:${!j&&x.total-x.paid>0.005?'#b91c1c':'#166534'};font-weight:600">${j?'':F(x.total-x.paid)}</td></tr>`).join('')).join('');
+  const meta=`<div>${t('date')}: <strong>${today()}</strong></div><div>${t('mode')}: <strong>${t(p.type=='c'?'cust':'supp')}</strong></div>`;
+  $('#inv').innerHTML=`<div class="ov"><div class="card pro-inv">
+    <div class="noprint"><button class="btn" onclick="print()">🖨 ${t('pdf')}</button> <button class="btn o" onclick="$('#inv').style.display='none'">${t('close')}</button></div>
+    ${proHeader(t('stmt'),meta)}
+    <div class="pro-bill">
+      <div><small>${t(p.type=='c'?'cust':'supp')}</small><b>${esc(p.name)}</b>${p.phone?`<span>${t('mobLbl')}: ${esc(p.phone)}</span>`:''}${p.addr?`<span>${t('addr')}: ${esc(p.addr)}</span>`:''}</div>
+      <div>${s.L.length?`<span class="pro-status ${s.full?'ok':'no'}">${t(s.full?'fullpaid':'notpaid')}</span>`:''}</div>
+    </div>
+    <div class="pro-kpi">
+      <div><small>${t('totalbuy')}</small><b>${F(s.tot)}</b></div>
+      <div><small>${t('paid')}</small><b class="g-txt">${F(s.paid)}</b></div>
+      <div><small>${t('dueamt')}</small><b class="${s.due>0.005?'r-txt':'g-txt'}">${F(s.due)}</b></div>
+    </div>
+    <div style="font-size:13px;color:#334155;margin-bottom:6px">${t('tqty')}: <b>${qtyStr(s.u)}</b></div>
+    <div class="tw"><table><thead><tr><th>${t('date')}</th><th>${t('inv')}</th><th>${t('item')}</th><th class="n">${t('qty')}</th><th class="n">${t('total')}</th><th class="n">${t('paid')}</th><th class="n">${t('dueamt')}</th></tr></thead><tbody>${rows||`<tr><td colspan="7" style="text-align:center">${t('empty')}</td></tr>`}</tbody></table></div>
+    ${proFooter()}
+  </div></div>`;
+  $('#inv').style.display='block';
+}
 function delParty(id){if(confirm(t('sure'))){db.parties=db.parties.filter(p=>p.id!=id);save();render()}}
 V.due0=()=>`<div class="card tw"><h2>${t('due')}</h2><table><tr><th>${t('name')}</th><th></th><th class="n">${t('dueamt')}</th><th>${t('amt')}</th><th></th></tr>
 ${db.parties.filter(p=>bal(p)>0.005).map(p=>`<tr><td>${esc(p.name)}</td><td>${t(p.type=='c'?'cust':'supp')}</td><td class="n red">${F(bal(p))}</td><td><input id="d${p.id}" type="number" style="width:100px"></td><td><button class="btn s" onclick="settle('${p.id}')">${t(p.type=='c'?'recv1':'pay1')}</button></td></tr>`).join('')||`<tr><td>${t('empty')}</td></tr>`}</table></div>`;
@@ -395,10 +575,17 @@ const s=sum(S,x=>x.total),cg=sum(S,x=>sum(x.items,i=>i.cost)),e=sum(E,x=>x.amt);
 return `<div class="card"><div class="f"><div><label>${t('mode')}</label><select onchange="rp=this.value;render()">${opt([['day',t('day')],['month',t('month')],['year',t('year')]],rp)}</select></div><div><label>${t('date')}</label><input type="date" value="${rd}" onchange="rd=this.value;render()"></div></div>
 <div class="g"><div class="k"><small>${t('sales')}</small><b>${F(s)}</b></div><div class="k"><small>${t('purch')}</small><b>${F(sum(B,x=>x.total))}</b></div><div class="k"><small>${t('cogs')}</small><b>${F(cg)}</b></div><div class="k"><small>${t('gp')}</small><b>${F(s-cg)}</b></div><div class="k rd"><small>${t('exp')}</small><b>${F(e)}</b></div><div class="k ${s-cg-e<0?'rd':''}"><small>${t('np')}</small><b>${F(s-cg-e)}</b></div></div>
 <p><button class="btn o" onclick="print()">${t('pdf')}</button></p></div>`};
-V.set=()=>`<div class="card"><h2>${t('set')}</h2>
+V.set=()=>{const sh=getShop();return `<div class="card"><h2>🏪 ${t('shopInfo')}</h2>
+<div class="f">
+<div><label>${t('shopName')} *</label><input id="ss-name" value="${esc(sh.name)}"></div>
+<div><label>${t('propName')} *</label><input id="ss-prop" value="${esc(sh.prop)}"></div>
+<div><label>${t('shopMobile')} *</label><input id="ss-phone" type="tel" value="${esc(sh.phone)}"></div>
+<div><label>${t('shopLoc')} *</label><input id="ss-addr" value="${esc(sh.addr)}"></div>
+</div><button class="btn" onclick="saveShopSettings()">${t('save')}</button></div>
+<div class="card"><h2>${t('set')}</h2>
 <div class="acct-bar"><div><b>${esc(session?.name||'User')}</b><small>${t('loggedAs')}: ${esc(session?.email||'')} · ${session?.mode==='cloud'?'☁ '+t('cloudOn'):'📱 '+t('localOn')}</small></div><button class="btn r s" onclick="logout()">${t('logout')}</button></div>
 <p><button class="btn" onclick="backup()">${t('bk')}</button></p><p><label>${t('rs')}</label><input type="file" accept=".json" onchange="restore(this.files[0])"></p>
-<label>${t('url')}</label><input id="su" value="${esc(getCloudUrl()||db.set.url)}" placeholder="https://xxx.workers.dev"><p><button class="btn o" onclick="const u=setCloudUrl(v('su'));save();pull();toast(u?t('ok'):t('localOn'))">${t('syncnow')}</button></p></div>`;
+<label>${t('url')}</label><input id="su" value="${esc(getCloudUrl()||db.set.url)}" placeholder="https://xxx.workers.dev"><p><button class="btn o" onclick="const u=setCloudUrl(v('su'));save();pull();toast(u?t('ok'):t('localOn'))">${t('syncnow')}</button></p></div>`};
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='piyas-backup-'+today()+'.json';a.click()}
 function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products)throw 0;d.set=d.set||{};d.set.url=getCloudUrl()||db.set.url;db=d;save();render();toast(t('ok'))}catch(e){toast('Invalid file')}};r.readAsText(f)}
 if(session&&session.email){enterApp()}else{showAuthScreen('login')}

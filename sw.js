@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piyas-erp-v2';
+const CACHE_NAME = 'piyas-erp-v3';
 const ASSETS = [
   './',
   './index.html',
