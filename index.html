@@ -50,8 +50,37 @@ tr:hover td{background:rgba(109,74,255,.07)}
 .ov .card{max-width:640px;margin:auto;background:var(--bg0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:#fff!important}body>*:not(#inv){display:none!important}#inv{display:block!important;position:static;color:#000;padding:10px}#inv .ov{position:static;background:none;backdrop-filter:none;padding:0}#inv .card{border:0;box-shadow:none;background:#fff!important;color:#000;backdrop-filter:none}th{color:#333}.noprint{display:none}}
+#auth-screen{display:none;min-height:100vh;padding:20px 14px;align-items:center;justify-content:center}
+#auth-screen.show{display:flex}
+body.auth-mode header,body.auth-mode nav,body.auth-mode main{display:none!important}
+.auth-card{width:100%;max-width:410px;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--gb);border-radius:24px;padding:24px 22px;box-shadow:0 20px 50px rgba(40,30,110,.22)}
+.auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.auth-brand{display:flex;align-items:center;gap:10px}
+.auth-brand .logo{width:44px;height:44px;font-size:23px;border-radius:14px}
+.auth-brand h2{margin:0;font-size:18px;background:linear-gradient(90deg,#6d4aff,#0ea5e9,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-brand small{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--inp);padding:5px;border-radius:14px;border:1px solid var(--line);margin-bottom:16px}
+.auth-tabs button{border:0;background:none;padding:9px;border-radius:10px;font-weight:700;color:var(--mute);cursor:pointer;transition:all .15s}
+.auth-tabs button.a{color:#fff;background:linear-gradient(135deg,#6d4aff,#ec4899);box-shadow:0 4px 12px rgba(109,74,255,.35)}
+.auth-field{margin-bottom:12px}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:44px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);cursor:pointer;padding:6px;font-size:15px}
+.auth-err{display:none;background:rgba(229,72,77,.14);color:var(--red);border:1px solid rgba(229,72,77,.3);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.auth-err.show{display:block}
+.auth-submit{width:100%;padding:12px;font-size:15px;border-radius:13px;margin-top:4px}
+.auth-foot{text-align:center;font-size:13px;color:var(--mute);margin-top:14px}
+.auth-foot a{color:var(--pri);font-weight:700;cursor:pointer;text-decoration:none}
+.auth-cloud{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--mute)}
+.auth-cloud summary{cursor:pointer;font-weight:600;user-select:none}
+.auth-cloud input{margin-top:8px;font-size:13px}
+.acct-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--inp);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:12px}
+.acct-bar b{display:block;font-size:14px}.acct-bar small{color:var(--mute);font-size:12px}
+.auth-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:8px;background:rgba(14,159,142,.15);color:var(--grn)}
+.auth-badge.loc{background:rgba(245,165,36,.18);color:var(--amb)}
 </style></head><body>
-<header><div class="logo">P</div><h1>PIYAS ENTERPRISE<small>ERP</small></h1><span class="st" id="st"></span><button class="btn s" onclick="toggleLang()" id="lb">EN</button></header>
+<div id="auth-screen"></div>
+<header><div class="logo">P</div><h1>PIYAS ENTERPRISE<small id="hsub">ERP</small></h1><span class="st" id="st"></span><button class="btn s" onclick="toggleLang()" id="lb">EN</button><button class="btn s" onclick="logout()" id="lob" title="Logout">⏻</button></header>
 <nav id="nav"></nav><main id="app"></main><div id="inv"></div>
 <script>
 const D={dash:['ড্যাশবোর্ড','Dashboard'],prod:['পণ্য ও স্টক','Products & Stock'],sale:['বিক্রয়','Sales'],buy:['ক্রয়','Purchase'],party:['কাস্টমার/সাপ্লায়ার','Customers/Suppliers'],due:['বাকি/পাওনা','Dues'],cash:['ক্যাশ ও ব্যাংক','Cash & Bank'],rep:['রিপোর্ট','Reports'],set:['সেটিং ও ব্যাকআপ','Settings & Backup'],
@@ -63,12 +92,19 @@ day:['দৈনিক','Daily'],month:['মাসিক','Monthly'],year:['ব�
 inv:['ইনভয়েস','Invoice'],pdf:['PDF / প্রিন্ট','PDF / Print'],close:['বন্ধ','Close'],recv1:['আদায়','Receive'],pay1:['পরিশোধ করুন','Pay'],
 bk:['ব্যাকআপ ডাউনলোড','Download backup'],rs:['ব্যাকআপ রিস্টোর','Restore backup'],url:['ক্লাউড সিঙ্ক URL (Cloudflare Worker)','Cloud sync URL (Cloudflare Worker)'],syncnow:['এখনই সিঙ্ক','Sync now'],
 ok:['সংরক্ষিত হয়েছে','Saved'],nostock:['স্টক যথেষ্ট নয়','Not enough stock'],fill:['তথ্য পূরণ করুন','Fill required fields'],nolines:['কমপক্ষে একটি পণ্য যোগ করুন','Add at least one line'],sure:['নিশ্চিত?','Sure?'],
-off:['অফলাইন','Offline'],onl:['অনলাইন','Online'],synced:['সিঙ্ক হয়েছে','Synced'],pend:['সিঙ্ক বাকি','Sync pending'],hist:['ইতিহাস','History'],empty:['কিছু নেই','Nothing yet'],conv:['১ টন = ১০০০ কেজি','1 ton = 1000 kg'],lang1:['ভাষা','Language'],addr:['ঠিকানা','Address'],fullpaid:['পূর্ণ পরিশোধ','Fully paid'],notpaid:['বাকি আছে','Due'],totalbuy:['মোট টাকা','Total amount'],tqty:['মোট পরিমাণ','Total quantity'],details:['বিস্তারিত','Details'],item:['পণ্য','Product'],partyN:['পার্টি','Parties'],walkdue:['নাম ছাড়া বাকি — কাস্টমারের নাম দিন','Dues without a name — add customer'],needname:['বাকি থাকলে কাস্টমারের নাম দিন','Enter customer name when due remains'],newname:['নতুন পার্টির নাম','New party name']};
-const t=k=>(D[k]||[k,k])[db.set.lang=='en'?1:0];
-const blank=()=>({products:[],parties:[],sales:[],purchases:[],cash:[],set:{lang:'bn',url:'',upd:0}});
-let db;try{db=JSON.parse(localStorage.getItem('piyas'))||blank()}catch(e){db=blank()}
+off:['অফলাইন','Offline'],onl:['অনলাইন','Online'],synced:['সিঙ্ক হয়েছে','Synced'],pend:['সিঙ্ক বাকি','Sync pending'],hist:['ইতিহাস','History'],empty:['কিছু নেই','Nothing yet'],conv:['১ টন = ১০০০ কেজি','1 ton = 1000 kg'],lang1:['ভাষা','Language'],addr:['ঠিকানা','Address'],fullpaid:['পূর্ণ পরিশোধ','Fully paid'],notpaid:['বাকি আছে','Due'],totalbuy:['মোট টাকা','Total amount'],tqty:['মোট পরিমাণ','Total quantity'],details:['বিস্তারিত','Details'],item:['পণ্য','Product'],partyN:['পার্টি','Parties'],walkdue:['নাম ছাড়া বাকি — কাস্টমারের নাম দিন','Dues without a name — add customer'],needname:['বাকি থাকলে কাস্টমারের নাম দিন','Enter customer name when due remains'],newname:['নতুন পার্টির নাম','New party name'],
+login:['লগইন','Login'],signup:['সাইন আপ','Sign Up'],logout:['লগআউট','Logout'],email:['জিমেইল / ইমেইল','Gmail / Email'],pass:['পাসওয়ার্ড','Password'],cpass:['পাসওয়ার্ড নিশ্চিত করুন','Confirm password'],fname:['আপনার নাম / প্রতিষ্ঠানের নাম','Your name / Business name'],authSub:['আপনার অ্যাকাউন্টে লগইন করে হিসাব রাখুন','Sign in to manage your business'],noacct:['অ্যাকাউন্ট নেই?','Don\'t have an account?'],hasacct:['ইতিমধ্যে অ্যাকাউন্ট আছে?','Already have an account?'],badEmail:['সঠিক জিমেইল / ইমেইল দিন','Enter a valid Gmail / email'],shortPass:['পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে','Password must be at least 6 characters'],pwMismatch:['পাসওয়ার্ড দুটি মিলছে না','Passwords do not match'],acctExists:['এই ইমেইলে আগেই অ্যাকাউন্ট আছে','An account with this email already exists'],badLogin:['ইমেইল বা পাসওয়ার্ড ভুল হয়েছে','Incorrect email or password'],cloudSet:['ক্লাউড সার্ভার সেটিংস (ঐচ্ছিক)','Cloud server settings (optional)'],cloudOn:['ক্লাউড অ্যাকাউন্ট মোড','Cloud account mode'],localOn:['লোকাল ডিভাইস মোড (অফলাইন)','Local device mode (offline)'],loggedAs:['লগইন আছেন','Logged in as'],logoutSure:['লগআউট করতে চান?','Log out of this account?'],srvErr:['সার্ভারে কানেক্ট করা যায়নি','Could not connect to server']};
+const AUTH_USERS_KEY='piyas_users',AUTH_SESSION_KEY='piyas_session',CLOUD_URL_KEY='piyas_cloud_url';
+const getLang=()=>localStorage.getItem('piyas_lang')||(db&&db.set&&db.set.lang)||'bn';
+const t=k=>(D[k]||[k,k])[getLang()=='en'?1:0];
+const getCloudUrl=()=>(localStorage.getItem(CLOUD_URL_KEY)||'').trim().replace(/\/+$/,'');
+const setCloudUrl=u=>{const c=(u||'').trim().replace(/\/+$/,'');localStorage.setItem(CLOUD_URL_KEY,c);if(db&&db.set)db.set.url=c;return c};
+const blank=()=>({products:[],parties:[],sales:[],purchases:[],cash:[],set:{lang:localStorage.getItem('piyas_lang')||'bn',url:getCloudUrl(),upd:0}});
+const dbKey=em=>'piyas_db_'+String(em||'').toLowerCase();
+let session=null;try{session=JSON.parse(localStorage.getItem(AUTH_SESSION_KEY))||null}catch(e){session=null}
+let db=blank(),authMode='login',authBusy=false,authErr='';
 let tab='dash',cart={s:[],p:[]},timer,sync='';
-const $=s=>document.querySelector(s),v=id=>document.getElementById(id).value;
+const $=s=>document.querySelector(s),v=id=>{const el=document.getElementById(id);return el?el.value:''};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const today=()=>new Date().toISOString().slice(0,10);
 const F=x=>'৳'+(+x||0).toLocaleString(db.set.lang=='bn'?'bn-BD':'en-US',{maximumFractionDigits:2});
@@ -77,17 +113,199 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fac=u=>u=='ton'?1000:1;
 const P=id=>db.products.find(p=>p.id==id),Q=id=>db.parties.find(p=>p.id==id);
 function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
-function save(){db.set.upd=Date.now();try{localStorage.setItem('piyas',JSON.stringify(db))}catch(e){toast('Storage full')}clearTimeout(timer);sync='pend';timer=setTimeout(push,1200);badge()}
-function badge(){const e=$('#st');e.className='st'+(navigator.onLine?' on':'');e.textContent=!navigator.onLine?t('off'):(db.set.url&&sync=='pend'?t('pend'):db.set.url?t('synced'):t('onl'))}
-async function push(){if(!db.set.url||!navigator.onLine)return badge();try{await fetch(db.set.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({upd:db.set.upd,data:db})});sync='ok'}catch(e){sync='pend'}badge()}
-async function pull(){if(!db.set.url||!navigator.onLine)return badge();try{const r=await(await fetch(db.set.url)).json();if(r&&r.data&&r.upd>db.set.upd){const u=db.set.url;db=r.data;db.set.url=u;localStorage.setItem('piyas',JSON.stringify(db));sync='ok';render()}else if(r&&r.upd<db.set.upd)await push();else sync='ok'}catch(e){}badge()}
+function loadUserDb(email){
+  let d=null;
+  try{d=JSON.parse(localStorage.getItem(dbKey(email)))}catch(e){}
+  if(!d){
+    try{
+      const legacy=JSON.parse(localStorage.getItem('piyas'));
+      if(legacy&&legacy.products){d=legacy;localStorage.setItem(dbKey(email),JSON.stringify(d));localStorage.removeItem('piyas')}
+    }catch(e){}
+  }
+  db=d||blank();
+  db.set=db.set||{lang:'bn',url:'',upd:0};
+  db.set.lang=localStorage.getItem('piyas_lang')||db.set.lang||'bn';
+  const cu=getCloudUrl();if(cu)db.set.url=cu;
+}
+function save(){
+  if(!session)return;
+  db.set.upd=Date.now();
+  try{localStorage.setItem(dbKey(session.email),JSON.stringify(db))}catch(e){toast('Storage full')}
+  clearTimeout(timer);sync='pend';timer=setTimeout(push,1200);badge()
+}
+function badge(){
+  const e=$('#st');if(!e)return;
+  const cu=getCloudUrl()||db.set.url;
+  e.className='st'+(navigator.onLine?' on':'');
+  e.textContent=!navigator.onLine?t('off'):(cu&&sync=='pend'?t('pend'):cu?t('synced'):t('onl'))
+}
+function authHeaders(){
+  const h={'Content-Type':'application/json'};
+  if(session&&session.token&&session.mode==='cloud')h['Authorization']='Bearer '+session.token;
+  return h;
+}
+async function push(){
+  const cu=getCloudUrl()||db.set.url;
+  if(!session||!cu||!navigator.onLine)return badge();
+  try{
+    const endpoint=session.mode==='cloud'?cu+'/api/data':cu;
+    const res=await fetch(endpoint,{method:'POST',headers:authHeaders(),body:JSON.stringify({upd:db.set.upd,data:db})});
+    if(res.status===401&&session.mode==='cloud'){logout(true);return}
+    sync=res.ok?'ok':'pend';
+  }catch(e){sync='pend'}
+  badge()
+}
+async function pull(){
+  const cu=getCloudUrl()||db.set.url;
+  if(!session||!cu||!navigator.onLine)return badge();
+  try{
+    const endpoint=session.mode==='cloud'?cu+'/api/data':cu;
+    const res=await fetch(endpoint,{headers:authHeaders()});
+    if(res.status===401&&session.mode==='cloud'){logout(true);return}
+    const r=await res.json();
+    if(r&&r.data&&r.upd>db.set.upd){
+      const u=cu;db=r.data;db.set=db.set||{};db.set.url=u;
+      localStorage.setItem(dbKey(session.email),JSON.stringify(db));
+      sync='ok';render()
+    }else if(r&&r.upd<db.set.upd)await push();
+    else sync='ok'
+  }catch(e){}
+  badge()
+}
+async function sha256(str){
+  if(window.crypto&&crypto.subtle){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  let h=0;for(let i=0;i<str.length;i++){h=((h<<5)-h)+str.charCodeAt(i);h|=0}
+  return 'fb'+Math.abs(h).toString(16);
+}
+function getUsers(){try{return JSON.parse(localStorage.getItem(AUTH_USERS_KEY))||{}}catch(e){return{}}}
+function saveUsers(u){localStorage.setItem(AUTH_USERS_KEY,JSON.stringify(u))}
+function showAuthScreen(mode){
+  if(mode)authMode=mode;
+  document.body.classList.add('auth-mode');
+  const box=$('#auth-screen');box.classList.add('show');
+  const cu=getCloudUrl();
+  const isUp=authMode==='signup';
+  document.documentElement.lang=getLang();
+  box.innerHTML=`<div class="auth-card">
+    <div class="auth-top">
+      <div class="auth-brand"><div class="logo">P</div><div><h2>PIYAS ENTERPRISE</h2><small>${t('authSub')}</small></div></div>
+      <button class="btn o s" onclick="toggleLang()">${getLang()=='bn'?'EN':'বাং'}</button>
+    </div>
+    <div class="auth-tabs">
+      <button class="${!isUp?'a':''}" onclick="authErr='';showAuthScreen('login')">${t('login')}</button>
+      <button class="${isUp?'a':''}" onclick="authErr='';showAuthScreen('signup')">${t('signup')}</button>
+    </div>
+    <div class="auth-err ${authErr?'show':''}" id="auth-err">${esc(authErr)}</div>
+    <form onsubmit="submitAuth(event)">
+      ${isUp?`<div class="auth-field"><label>${t('fname')}</label><input id="au-name" type="text" autocomplete="name" placeholder="Piyas Traders" required></div>`:''}
+      <div class="auth-field"><label>${t('email')}</label><input id="au-email" type="email" autocomplete="email" placeholder="example@gmail.com" required></div>
+      <div class="auth-field"><label>${t('pass')}</label><div class="pw-wrap"><input id="au-pass" type="password" autocomplete="${isUp?'new-password':'current-password'}" placeholder="••••••" required><button type="button" class="pw-eye" onclick="togglePw('au-pass')">👁</button></div></div>
+      ${isUp?`<div class="auth-field"><label>${t('cpass')}</label><div class="pw-wrap"><input id="au-cpass" type="password" autocomplete="new-password" placeholder="••••••" required><button type="button" class="pw-eye" onclick="togglePw('au-cpass')">👁</button></div></div>`:''}
+      <button class="btn auth-submit" type="submit" ${authBusy?'disabled':''}>${authBusy?'...':t(isUp?'signup':'login')}</button>
+    </form>
+    <div class="auth-foot">${isUp?t('hasacct'):t('noacct')} <a onclick="authErr='';showAuthScreen('${isUp?'login':'signup'}')">${isUp?t('login'):t('signup')}</a></div>
+    <div style="text-align:center"><span class="auth-badge ${cu?'':'loc'}">${cu?'☁ '+t('cloudOn'):'📱 '+t('localOn')}</span></div>
+    <details class="auth-cloud"${cu?' open':''}>
+      <summary>⚙️ ${t('cloudSet')}</summary>
+      <input id="au-url" value="${esc(cu)}" placeholder="https://piyas-erp-sync.xxx.workers.dev" onchange="setCloudUrl(this.value);showAuthScreen()">
+    </details>
+  </div>`;
+}
+function togglePw(id){const el=document.getElementById(id);if(el)el.type=el.type==='password'?'text':'password'}
+async function submitAuth(ev){
+  ev.preventDefault();
+  if(authBusy)return;
+  authErr='';
+  const email=v('au-email').trim().toLowerCase();
+  const pass=v('au-pass');
+  const isUp=authMode==='signup';
+  const name=isUp?v('au-name').trim():'';
+  const cpass=isUp?v('au-cpass'):'';
+  const urlEl=document.getElementById('au-url');
+  const cu=urlEl?setCloudUrl(urlEl.value):getCloudUrl();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authErr=t('badEmail');return showAuthScreen()}
+  if(pass.length<6){authErr=t('shortPass');return showAuthScreen()}
+  if(isUp&&pass!==cpass){authErr=t('pwMismatch');return showAuthScreen()}
+  if(isUp&&!name){authErr=t('fill');return showAuthScreen()}
+
+  authBusy=true;showAuthScreen();
+  try{
+    if(cu){
+      const res=await fetch(cu+(isUp?'/api/signup':'/api/login'),{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(isUp?{name,email,password:pass}:{email,password:pass})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||!data.ok){
+        authErr=data.error||t(isUp?'acctExists':'badLogin');
+        authBusy=false;return showAuthScreen();
+      }
+      session={email:data.user.email,name:data.user.name,token:data.token,mode:'cloud'};
+    }else{
+      const users=getUsers();
+      if(isUp){
+        if(users[email]){authErr=t('acctExists');authBusy=false;return showAuthScreen()}
+        const salt=uid()+uid();
+        const hash=await sha256(salt+':'+pass);
+        users[email]={name,email,salt,hash,createdAt:Date.now()};
+        saveUsers(users);
+        session={email,name,token:'local_'+uid(),mode:'local'};
+      }else{
+        const u=users[email];
+        if(!u){authErr=t('badLogin');authBusy=false;return showAuthScreen()}
+        const hash=await sha256(u.salt+':'+pass);
+        if(hash!==u.hash){authErr=t('badLogin');authBusy=false;return showAuthScreen()}
+        session={email:u.email,name:u.name,token:'local_'+uid(),mode:'local'};
+      }
+    }
+    localStorage.setItem(AUTH_SESSION_KEY,JSON.stringify(session));
+    authBusy=false;authErr='';
+    enterApp();
+  }catch(e){
+    authErr=t('srvErr');
+    authBusy=false;showAuthScreen();
+  }
+}
+function enterApp(){
+  document.body.classList.remove('auth-mode');
+  $('#auth-screen').classList.remove('show');
+  loadUserDb(session.email);
+  tab='dash';cart={s:[],p:[]};
+  render();pull();
+}
+function logout(force){
+  if(!force&&!confirm(t('logoutSure')))return;
+  const cu=getCloudUrl()||db.set.url;
+  if(session&&session.mode==='cloud'&&cu&&navigator.onLine){
+    fetch(cu+'/api/logout',{method:'POST',headers:authHeaders()}).catch(()=>{});
+  }
+  session=null;
+  localStorage.removeItem(AUTH_SESSION_KEY);
+  cart={s:[],p:[]};
+  authErr='';
+  showAuthScreen('login');
+}
 addEventListener('online',pull);addEventListener('offline',badge);
-function toggleLang(){db.set.lang=db.set.lang=='bn'?'en':'bn';save();render()}
+function toggleLang(){
+  const next=getLang()=='bn'?'en':'bn';
+  localStorage.setItem('piyas_lang',next);
+  db.set.lang=next;
+  if(session){save();render()}else showAuthScreen();
+}
 const IC={dash:'📊',prod:'📦',sale:'🛒',buy:'🚚',party:'👥',due:'💰',cash:'🏦',rep:'📈',set:'⚙️'};
 const TABS=['dash','prod','sale','buy','party','due','cash','rep','set'];
-function render(){document.documentElement.lang=db.set.lang;$('#lb').textContent=db.set.lang=='bn'?'EN':'বাং';
-$('#nav').innerHTML=TABS.map(k=>`<button class="${k==tab?'a':''}" onclick="go('${k}')"><span>${IC[k]}</span><em>${t(k=='party'?'partyN':k)}</em></button>`).join('');
-$('#app').innerHTML=V[tab]();if(tab=='sale'||tab=='buy')fillPrice(tab=='sale'?'s':'p');badge()}
+function render(){
+  if(!session)return showAuthScreen();
+  document.documentElement.lang=db.set.lang;
+  $('#lb').textContent=db.set.lang=='bn'?'EN':'বাং';
+  const hs=$('#hsub');if(hs)hs.textContent=session.name||session.email||'ERP';
+  $('#nav').innerHTML=TABS.map(k=>`<button class="${k==tab?'a':''}" onclick="go('${k}')"><span>${IC[k]}</span><em>${t(k=='party'?'partyN':k)}</em></button>`).join('');
+  $('#app').innerHTML=V[tab]();if(tab=='sale'||tab=='buy')fillPrice(tab=='sale'?'s':'p');badge()
+}
 function go(k){tab=k;render();scrollTo(0,0)}
 function sum(a,f){return a.reduce((s,x)=>s+(+f(x)||0),0)}
 function bal(p){return p.type=='c'?sum(db.sales.filter(s=>s.pid==p.id),s=>s.total-s.paid)-sum(db.cash.filter(c=>c.pid==p.id&&c.type=='in'),c=>c.amt):sum(db.purchases.filter(s=>s.pid==p.id),s=>s.total-s.paid)-sum(db.cash.filter(c=>c.pid==p.id&&c.type=='out'),c=>c.amt)}
@@ -177,9 +395,11 @@ const s=sum(S,x=>x.total),cg=sum(S,x=>sum(x.items,i=>i.cost)),e=sum(E,x=>x.amt);
 return `<div class="card"><div class="f"><div><label>${t('mode')}</label><select onchange="rp=this.value;render()">${opt([['day',t('day')],['month',t('month')],['year',t('year')]],rp)}</select></div><div><label>${t('date')}</label><input type="date" value="${rd}" onchange="rd=this.value;render()"></div></div>
 <div class="g"><div class="k"><small>${t('sales')}</small><b>${F(s)}</b></div><div class="k"><small>${t('purch')}</small><b>${F(sum(B,x=>x.total))}</b></div><div class="k"><small>${t('cogs')}</small><b>${F(cg)}</b></div><div class="k"><small>${t('gp')}</small><b>${F(s-cg)}</b></div><div class="k rd"><small>${t('exp')}</small><b>${F(e)}</b></div><div class="k ${s-cg-e<0?'rd':''}"><small>${t('np')}</small><b>${F(s-cg-e)}</b></div></div>
 <p><button class="btn o" onclick="print()">${t('pdf')}</button></p></div>`};
-V.set=()=>`<div class="card"><h2>${t('set')}</h2><p><button class="btn" onclick="backup()">${t('bk')}</button></p><p><label>${t('rs')}</label><input type="file" accept=".json" onchange="restore(this.files[0])"></p>
-<label>${t('url')}</label><input id="su" value="${esc(db.set.url)}" placeholder="https://xxx.workers.dev"><p><button class="btn o" onclick="db.set.url=v('su').trim();save();pull()">${t('syncnow')}</button></p></div>`;
+V.set=()=>`<div class="card"><h2>${t('set')}</h2>
+<div class="acct-bar"><div><b>${esc(session?.name||'User')}</b><small>${t('loggedAs')}: ${esc(session?.email||'')} · ${session?.mode==='cloud'?'☁ '+t('cloudOn'):'📱 '+t('localOn')}</small></div><button class="btn r s" onclick="logout()">${t('logout')}</button></div>
+<p><button class="btn" onclick="backup()">${t('bk')}</button></p><p><label>${t('rs')}</label><input type="file" accept=".json" onchange="restore(this.files[0])"></p>
+<label>${t('url')}</label><input id="su" value="${esc(getCloudUrl()||db.set.url)}" placeholder="https://xxx.workers.dev"><p><button class="btn o" onclick="const u=setCloudUrl(v('su'));save();pull();toast(u?t('ok'):t('localOn'))">${t('syncnow')}</button></p></div>`;
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='piyas-backup-'+today()+'.json';a.click()}
-function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products)throw 0;d.set=d.set||{};d.set.url=db.set.url;db=d;save();render();toast(t('ok'))}catch(e){toast('Invalid file')}};r.readAsText(f)}
-render();pull();
+function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products)throw 0;d.set=d.set||{};d.set.url=getCloudUrl()||db.set.url;db=d;save();render();toast(t('ok'))}catch(e){toast('Invalid file')}};r.readAsText(f)}
+if(session&&session.email){enterApp()}else{showAuthScreen('login')}
 </script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(function(){});}</script></body></html>
