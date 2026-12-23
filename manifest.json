@@ -1,0 +1,30 @@
+{
+  "name": "PIYAS ENTERPRISE ERP",
+  "short_name": "PIYAS ERP",
+  "description": "Offline-first Bangla & English ERP for sales, purchase, stock, parties, dues, cash & reports.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8ebff",
+  "theme_color": "#6d4aff",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

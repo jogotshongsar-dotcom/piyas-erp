@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIYAS ENTERPRISE ERP</title>
+<meta name="theme-color" content="#6d4aff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:#14213d;--mute:#5b6784;--pri:#6d4aff;--pri2:#3b82f6;--red:#e5484d;--grn:#0e9f8e;--amb:#f5a524;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.75);--line:rgba(20,33,61,.1);--inp:rgba(255,255,255,.75);--bg0:#e8ebff;--sh:0 8px 30px rgba(60,50,140,.14)}
+@media(prefers-color-scheme:dark){:root{--ink:#eaf0ff;--mute:#9fb0d4;--pri:#8b7bff;--grn:#34d3be;--red:#ff7b80;--glass:rgba(26,32,62,.55);--gb:rgba(255,255,255,.13);--line:rgba(255,255,255,.1);--inp:rgba(255,255,255,.08);--bg0:#0a0f22;--sh:0 8px 30px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;color:var(--ink);font-size:15px;min-height:100vh;background:radial-gradient(at 8% 8%,#a78bfa77,transparent 42%),radial-gradient(at 92% 12%,#22d3ee66,transparent 40%),radial-gradient(at 85% 92%,#fb718566,transparent 45%),radial-gradient(at 10% 88%,#fbbf2455,transparent 40%),var(--bg0);background-attachment:fixed;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+header{margin:10px 12px 0;padding:9px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:8px;z-index:6;background:var(--glass);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--gb);border-radius:18px;box-shadow:var(--sh)}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px;background:linear-gradient(135deg,#6d4aff,#22d3ee);box-shadow:0 4px 14px rgba(109,74,255,.45)}
+header h1{font-size:16px;margin:0;flex:1;font-weight:700;line-height:1.1;background:linear-gradient(90deg,#6d4aff,#0ea5e9,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1 small{display:block;font-size:11px;font-weight:500;-webkit-text-fill-color:var(--mute);color:var(--mute)}
+.st{font-size:12px;padding:4px 10px;border-radius:20px;background:rgba(245,165,36,.2);color:var(--amb);font-weight:600}
+.st.on{background:rgba(18,165,148,.18);color:var(--grn)}
+button,select,input{font:inherit}
+.btn{background:linear-gradient(135deg,#6d4aff,#3b82f6);color:#fff;border:0;border-radius:11px;padding:9px 15px;cursor:pointer;font-weight:600;box-shadow:0 4px 14px rgba(109,74,255,.35);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.o{background:var(--inp);color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}
+.btn.r{background:linear-gradient(135deg,#e5484d,#f97316);box-shadow:0 4px 14px rgba(229,72,77,.3)}.btn.s{padding:5px 10px;font-size:13px;border-radius:9px}
+header .btn{background:var(--inp);color:var(--ink);box-shadow:none;border:1px solid var(--gb)}
+nav{display:flex;flex-direction:column;gap:5px;overflow-y:auto;position:fixed;left:12px;top:76px;bottom:12px;width:188px;padding:8px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--gb);border-radius:18px;z-index:5;box-shadow:var(--sh);scrollbar-width:none}
+nav button{flex:0 0 auto;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:11px 12px;color:var(--mute);font-weight:600;cursor:pointer;border-radius:12px}nav button span{font-size:19px}nav button em{font-style:normal;font-size:14px}
+nav button.a{color:#fff;background:linear-gradient(135deg,#6d4aff,#ec4899);box-shadow:0 4px 12px rgba(236,72,153,.35)}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 12px 214px}@media(max-width:640px){nav{width:68px;padding:6px 4px}nav button{flex-direction:column;gap:2px;padding:8px 2px;text-align:center;justify-content:center}nav button em{font-size:10px;line-height:1.15}main{padding-left:82px}}
+.card{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--gb);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+h2{font-size:17px;margin:0 0 12px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.k{position:relative;overflow:hidden;color:#fff;border-radius:18px;padding:13px;box-shadow:0 10px 24px rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,#6d4aff,#3b82f6)}
+.k::after{content:"";position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.22)}
+.k small{display:block;opacity:.92;font-weight:500}.k b{font-size:21px}
+.g .k:nth-child(2){background:linear-gradient(135deg,#0e9f8e,#22d3ee)}.g .k:nth-child(3){background:linear-gradient(135deg,#f59e0b,#f97316)}.g .k:nth-child(4){background:linear-gradient(135deg,#ec4899,#f43f5e)}.g .k:nth-child(5){background:linear-gradient(135deg,#8b5cf6,#d946ef)}.g .k:nth-child(6){background:linear-gradient(135deg,#0284c7,#06b6d4)}.g .k:nth-child(7){background:linear-gradient(135deg,#16a34a,#84cc16)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:10px}
+label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px;font-weight:600}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--inp);color:var(--ink)}
+input:focus-visible,select:focus-visible,.btn:focus-visible,nav button:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:13px}
+tr:hover td{background:rgba(109,74,255,.07)}
+.n{text-align:right}.red{color:var(--red)}.grn{color:var(--grn)}.bd{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}.bd.ok{background:rgba(18,165,148,.18);color:var(--grn)}.bd.no{background:rgba(229,72,77,.15);color:var(--red)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#6d4aff,#ec4899);color:#fff;padding:10px 18px;border-radius:14px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#inv{display:none}
+.ov{position:fixed;inset:0;background:rgba(10,15,34,.55);backdrop-filter:blur(6px);z-index:30;overflow:auto;padding:14px}
+.ov .card{max-width:640px;margin:auto;background:var(--bg0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff!important}body>*:not(#inv){display:none!important}#inv{display:block!important;position:static;color:#000;padding:10px}#inv .ov{position:static;background:none;backdrop-filter:none;padding:0}#inv .card{border:0;box-shadow:none;background:#fff!important;color:#000;backdrop-filter:none}th{color:#333}.noprint{display:none}}
+</style></head><body>
+<header><div class="logo">P</div><h1>PIYAS ENTERPRISE<small>ERP</small></h1><span class="st" id="st"></span><button class="btn s" onclick="toggleLang()" id="lb">EN</button></header>
+<nav id="nav"></nav><main id="app"></main><div id="inv"></div>
+<script>
+const D={dash:['ড্যাশবোর্ড','Dashboard'],prod:['পণ্য ও স্টক','Products & Stock'],sale:['বিক্রয়','Sales'],buy:['ক্রয়','Purchase'],party:['কাস্টমার/সাপ্লায়ার','Customers/Suppliers'],due:['বাকি/পাওনা','Dues'],cash:['ক্যাশ ও ব্যাংক','Cash & Bank'],rep:['রিপোর্ট','Reports'],set:['সেটিং ও ব্যাকআপ','Settings & Backup'],
+name:['নাম','Name'],unit:['একক','Unit'],bp:['ক্রয়মূল্য','Buy price'],rp:['খুচরা মূল্য','Retail price'],wp:['পাইকারি মূল্য','Wholesale price'],stock:['স্টক','Stock'],ost:['প্রারম্ভিক স্টক','Opening stock'],save:['সংরক্ষণ','Save'],del:['মুছুন','Delete'],edit:['এডিট','Edit'],
+qty:['পরিমাণ','Qty'],price:['দর','Price'],total:['মোট','Total'],paid:['পরিশোধ','Paid'],dueamt:['বাকি','Due'],add:['যোগ করুন','Add line'],party1:['পার্টি','Party'],walk:['নগদ/ওয়াক-ইন','Walk-in'],mode:['ধরন','Type'],retail:['খুচরা','Retail'],whole:['পাইকারি','Wholesale'],acct:['অ্যাকাউন্ট','Account'],cashA:['ক্যাশ','Cash'],bank:['ব্যাংক','Bank'],date:['তারিখ','Date'],
+phone:['ফোন','Phone'],cust:['কাস্টমার','Customer'],supp:['সাপ্লায়ার','Supplier'],bal:['ব্যালেন্স','Balance'],note:['বিবরণ','Note'],amt:['টাকা','Amount'],in:['জমা','Cash in'],out:['উত্তোলন/পরিশোধ','Cash out'],exp:['খরচ','Expense'],
+todaySale:['আজকের বিক্রয়','Today sales'],todayProfit:['আজকের লাভ','Today profit'],stockVal:['স্টকের মূল্য','Stock value'],recv:['মোট পাওনা','Receivable'],pay:['মোট দেনা','Payable'],low:['স্টক কম','Low stock'],
+day:['দৈনিক','Daily'],month:['মাসিক','Monthly'],year:['বার্ষিক','Yearly'],sales:['বিক্রয়','Sales'],purch:['ক্রয়','Purchases'],cogs:['পণ্যের খরচ','Cost of goods'],gp:['মোট লাভ','Gross profit'],np:['নিট লাভ/ক্ষতি','Net profit/loss'],
+inv:['ইনভয়েস','Invoice'],pdf:['PDF / প্রিন্ট','PDF / Print'],close:['বন্ধ','Close'],recv1:['আদায়','Receive'],pay1:['পরিশোধ করুন','Pay'],
+bk:['ব্যাকআপ ডাউনলোড','Download backup'],rs:['ব্যাকআপ রিস্টোর','Restore backup'],url:['ক্লাউড সিঙ্ক URL (Cloudflare Worker)','Cloud sync URL (Cloudflare Worker)'],syncnow:['এখনই সিঙ্ক','Sync now'],
+ok:['সংরক্ষিত হয়েছে','Saved'],nostock:['স্টক যথেষ্ট নয়','Not enough stock'],fill:['তথ্য পূরণ করুন','Fill required fields'],nolines:['কমপক্ষে একটি পণ্য যোগ করুন','Add at least one line'],sure:['নিশ্চিত?','Sure?'],
+off:['অফলাইন','Offline'],onl:['অনলাইন','Online'],synced:['সিঙ্ক হয়েছে','Synced'],pend:['সিঙ্ক বাকি','Sync pending'],hist:['ইতিহাস','History'],empty:['কিছু নেই','Nothing yet'],conv:['১ টন = ১০০০ কেজি','1 ton = 1000 kg'],lang1:['ভাষা','Language'],addr:['ঠিকানা','Address'],fullpaid:['পূর্ণ পরিশোধ','Fully paid'],notpaid:['বাকি আছে','Due'],totalbuy:['মোট টাকা','Total amount'],tqty:['মোট পরিমাণ','Total quantity'],details:['বিস্তারিত','Details'],item:['পণ্য','Product'],partyN:['পার্টি','Parties'],walkdue:['নাম ছাড়া বাকি — কাস্টমারের নাম দিন','Dues without a name — add customer'],needname:['বাকি থাকলে কাস্টমারের নাম দিন','Enter customer name when due remains'],newname:['নতুন পার্টির নাম','New party name']};
+const t=k=>(D[k]||[k,k])[db.set.lang=='en'?1:0];
+const blank=()=>({products:[],parties:[],sales:[],purchases:[],cash:[],set:{lang:'bn',url:'',upd:0}});
+let db;try{db=JSON.parse(localStorage.getItem('piyas'))||blank()}catch(e){db=blank()}
+let tab='dash',cart={s:[],p:[]},timer,sync='';
+const $=s=>document.querySelector(s),v=id=>document.getElementById(id).value;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const today=()=>new Date().toISOString().slice(0,10);
+const F=x=>'৳'+(+x||0).toLocaleString(db.set.lang=='bn'?'bn-BD':'en-US',{maximumFractionDigits:2});
+const N=x=>(+x||0).toLocaleString(db.set.lang=='bn'?'bn-BD':'en-US',{maximumFractionDigits:3});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fac=u=>u=='ton'?1000:1;
+const P=id=>db.products.find(p=>p.id==id),Q=id=>db.parties.find(p=>p.id==id);
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+function save(){db.set.upd=Date.now();try{localStorage.setItem('piyas',JSON.stringify(db))}catch(e){toast('Storage full')}clearTimeout(timer);sync='pend';timer=setTimeout(push,1200);badge()}
+function badge(){const e=$('#st');e.className='st'+(navigator.onLine?' on':'');e.textContent=!navigator.onLine?t('off'):(db.set.url&&sync=='pend'?t('pend'):db.set.url?t('synced'):t('onl'))}
+async function push(){if(!db.set.url||!navigator.onLine)return badge();try{await fetch(db.set.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({upd:db.set.upd,data:db})});sync='ok'}catch(e){sync='pend'}badge()}
+async function pull(){if(!db.set.url||!navigator.onLine)return badge();try{const r=await(await fetch(db.set.url)).json();if(r&&r.data&&r.upd>db.set.upd){const u=db.set.url;db=r.data;db.set.url=u;localStorage.setItem('piyas',JSON.stringify(db));sync='ok';render()}else if(r&&r.upd<db.set.upd)await push();else sync='ok'}catch(e){}badge()}
+addEventListener('online',pull);addEventListener('offline',badge);
+function toggleLang(){db.set.lang=db.set.lang=='bn'?'en':'bn';save();render()}
+const IC={dash:'📊',prod:'📦',sale:'🛒',buy:'🚚',party:'👥',due:'💰',cash:'🏦',rep:'📈',set:'⚙️'};
+const TABS=['dash','prod','sale','buy','party','due','cash','rep','set'];
+function render(){document.documentElement.lang=db.set.lang;$('#lb').textContent=db.set.lang=='bn'?'EN':'বাং';
+$('#nav').innerHTML=TABS.map(k=>`<button class="${k==tab?'a':''}" onclick="go('${k}')"><span>${IC[k]}</span><em>${t(k=='party'?'partyN':k)}</em></button>`).join('');
+$('#app').innerHTML=V[tab]();if(tab=='sale'||tab=='buy')fillPrice(tab=='sale'?'s':'p');badge()}
+function go(k){tab=k;render();scrollTo(0,0)}
+function sum(a,f){return a.reduce((s,x)=>s+(+f(x)||0),0)}
+function bal(p){return p.type=='c'?sum(db.sales.filter(s=>s.pid==p.id),s=>s.total-s.paid)-sum(db.cash.filter(c=>c.pid==p.id&&c.type=='in'),c=>c.amt):sum(db.purchases.filter(s=>s.pid==p.id),s=>s.total-s.paid)-sum(db.cash.filter(c=>c.pid==p.id&&c.type=='out'),c=>c.amt)}
+function acc(a){return sum(db.cash.filter(c=>c.acct==a),c=>c.type=='in'?c.amt:-c.amt)+sum(db.sales.filter(s=>s.acct==a),s=>s.paid)-sum(db.purchases.filter(s=>s.acct==a),s=>s.paid)}
+const opt=(a,sel)=>a.map(([k,l])=>`<option value="${esc(k)}" ${k==sel?'selected':''}>${esc(l)}</option>`).join('');
+const V={};
+V.dash0=()=>{const td=today(),ts=db.sales.filter(s=>s.date==td);const pr=sum(ts,s=>s.total-sum(s.items,i=>i.cost));
+const low=db.products.filter(p=>p.stock<=5);
+return `<div class="g"><div class="k"><small>${t('todaySale')}</small><b>${F(sum(ts,s=>s.total))}</b></div><div class="k"><small>${t('todayProfit')}</small><b>${F(pr)}</b></div><div class="k"><small>${t('stockVal')}</small><b>${F(sum(db.products,p=>p.stock*p.bp))}</b></div><div class="k am"><small>${t('recv')}</small><b>${F(sum(db.parties.filter(p=>p.type=='c'),p=>Math.max(0,bal(p))))}</b></div><div class="k rd"><small>${t('pay')}</small><b>${F(sum(db.parties.filter(p=>p.type=='s'),p=>Math.max(0,bal(p))))}</b></div><div class="k"><small>${t('cashA')}</small><b>${F(acc('cash'))}</b></div><div class="k"><small>${t('bank')}</small><b>${F(acc('bank'))}</b></div></div>
+<div class="card" style="margin-top:12px"><h2>${t('low')}</h2>${low.length?low.map(p=>`<div>${esc(p.name)} — <b class="red">${N(p.stock)} ${p.unit}</b></div>`).join(''):t('empty')}</div>`};
+V.prod=()=>{const e=window.ep||{};return `<div class="card"><h2>${t('prod')}</h2><div class="f">
+<div><label>${t('name')}</label><input id="pn" value="${esc(e.name)}"></div>
+<div><label>${t('unit')}</label><select id="pu"><option value="kg" ${e.unit=='kg'?'selected':''}>KG / TON</option><option value="pcs" ${e.unit=='pcs'?'selected':''}>PCS</option></select></div>
+<div><label>${t('bp')} /kg·pcs</label><input id="pb" type="number" value="${e.bp??''}"></div>
+<div><label>${t('rp')}</label><input id="pr" type="number" value="${e.rp??''}"></div>
+<div><label>${t('wp')}</label><input id="pw" type="number" value="${e.wp??''}"></div>
+<div><label>${t('ost')}</label><input id="ps" type="number" value="${e.stock??''}"></div></div>
+<button class="btn" onclick="saveProd()">${t('save')}</button> <small>${t('conv')}</small></div>
+<div class="card tw"><table><tr><th>${t('name')}</th><th class="n">${t('stock')}</th><th class="n">${t('bp')}</th><th class="n">${t('rp')}</th><th class="n">${t('wp')}</th><th></th></tr>
+${db.products.map(p=>`<tr><td>${esc(p.name)}</td><td class="n ${p.stock<=5?'red':''}">${N(p.stock)} ${p.unit}${p.unit=='kg'&&p.stock>=1000?' ('+N(p.stock/1000)+' ton)':''}</td><td class="n">${F(p.bp)}</td><td class="n">${F(p.rp)}</td><td class="n">${F(p.wp)}</td><td><button class="btn o s" onclick="editProd('${p.id}')">${t('edit')}</button> <button class="btn r s" onclick="delProd('${p.id}')">${t('del')}</button></td></tr>`).join('')}</table></div>`};
+function saveProd(){const n=v('pn').trim();if(!n)return toast(t('fill'));const o={name:n,unit:v('pu'),bp:+v('pb')||0,rp:+v('pr')||0,wp:+v('pw')||0,stock:+v('ps')||0};
+if(window.ep){Object.assign(P(window.ep.id),o);window.ep=null}else db.products.push({id:uid(),...o});save();toast(t('ok'));render()}
+function editProd(id){window.ep=P(id);render();scrollTo(0,0)}
+function delProd(id){if(confirm(t('sure'))){db.products=db.products.filter(p=>p.id!=id);save();render()}}
+function trade(k){const sale=k=='s',c=cart[k];const pa=db.parties.filter(p=>p.type==(sale?'c':'s')).map(p=>[p.id,p.name]);
+const pr=db.products[0];
+return `<div class="card"><h2>${t(sale?'sale':'buy')}</h2><div class="f">
+<div><label>${t('date')}</label><input id="${k}d" type="date" value="${today()}"></div>
+<div><label>${t('party1')}</label><select id="${k}p"><option value="">${t('walk')}</option>${opt(pa)}</select></div>
+${sale?`<div><label>${t('mode')}</label><select id="sm" onchange="fillPrice('s')"><option value="retail">${t('retail')}</option><option value="wholesale">${t('whole')}</option></select></div>`:''}
+<div><label>${t('acct')}</label><select id="${k}a"><option value="cash">${t('cashA')}</option><option value="bank">${t('bank')}</option></select></div></div>
+<div class="f"><div><label>${t('prod')}</label><select id="${k}i" onchange="fillPrice('${k}')">${opt(db.products.map(p=>[p.id,p.name]))}</select></div>
+<div><label>${t('qty')}</label><input id="${k}q" type="number" step="any"></div>
+<div><label>${t('unit')}</label><select id="${k}u"></select></div>
+<div><label>${t('price')}</label><input id="${k}r" type="number" step="any"></div></div>
+<button class="btn o" onclick="addLine('${k}')">${t('add')}</button>
+<div class="tw"><table>${c.map((l,i)=>`<tr><td>${esc(P(l.pid)?.name)}</td><td class="n">${N(l.qty)} ${l.unit}</td><td class="n">${F(l.price)}</td><td class="n">${F(l.total)}</td><td><button class="btn r s" onclick="cart['${k}'].splice(${i},1);render()">×</button></td></tr>`).join('')}
+<tr><th colspan="3">${t('total')}</th><th class="n">${F(sum(c,l=>l.total))}</th><th></th></tr></table></div>
+<div class="f" style="margin-top:8px"><div><label>${t('paid')}</label><input id="${k}pd" type="number" value="${sum(c,l=>l.total)||''}"></div></div>
+<div class="f"><div><label>${t('newname')}</label><input id="${k}nn"></div><div><label>${t('phone')}</label><input id="${k}np"></div><div><label>${t('addr')}</label><input id="${k}na"></div></div>
+<button class="btn" onclick="finish('${k}')">${t('save')}</button></div>
+<div class="card tw"><h2>${t('hist')}</h2><table>${(sale?db.sales:db.purchases).slice().reverse().slice(0,30).map(s=>`<tr><td>${s.no}</td><td>${s.date}</td><td>${esc(Q(s.pid)?.name||t('walk'))}</td><td class="n">${F(s.total)}</td><td class="n red">${F(s.total-s.paid)}</td><td>${sale?`<button class="btn o s" onclick="invoice('${s.id}')">${t('inv')}</button>`:''}</td></tr>`).join('')}</table></div>`}
+V.sale=()=>trade('s');V.buy=()=>trade('p');
+function unitsFor(p){return p&&p.unit=='pcs'?[['pcs','PCS']]:[['kg','KG'],['ton','TON']]}
+function fillPrice(k){const p=P(v(k+'i'));if(!p)return;$('#'+k+'u').innerHTML=opt(unitsFor(p));const m=k=='s'?(v('sm')=='wholesale'?p.wp:p.rp):p.bp;$('#'+k+'r').value=m*fac($('#'+k+'u').value);$('#'+k+'u').onchange=()=>{$('#'+k+'r').value=m*fac($('#'+k+'u').value)}}
+function addLine(k){const p=P(v(k+'i')),q=+v(k+'q'),r=+v(k+'r');if(!p||!q||!(r>=0))return toast(t('fill'));const u=v(k+'u');
+cart[k].push({pid:p.id,qty:q,unit:u,price:r,total:q*r,base:q*fac(u),cost:q*fac(u)*p.bp});render()}
+function finish(k){const c=cart[k];if(!c.length)return toast(t('nolines'));const sale=k=='s',L=sale?db.sales:db.purchases;
+if(sale)for(const l of c){if(sum(c.filter(x=>x.pid==l.pid),x=>x.base)>P(l.pid).stock)return toast(t('nostock')+': '+P(l.pid).name)}
+const tot=sum(c,l=>l.total);let pid=v(k+'p');const nn=v(k+'nn').trim(),pd0=Math.min(tot,+v(k+'pd')||0);if(!pid&&pd0<tot-0.005&&!nn)return toast(t('needname'));if(!pid&&nn){let pp=db.parties.find(x=>x.type==(sale?'c':'s')&&x.name.toLowerCase()==nn.toLowerCase());if(!pp){pp={id:uid(),name:nn,phone:v(k+'np'),addr:v(k+'na'),type:sale?'c':'s'};db.parties.push(pp)}pid=pp.id}const o={id:uid(),no:(sale?'INV-':'PUR-')+String(L.length+1).padStart(4,'0'),date:v(k+'d'),pid:pid,acct:v(k+'a'),items:c.map(l=>({...l})),total:tot,paid:Math.min(tot,+v(k+'pd')||0),mode:sale?v('sm'):''};
+c.forEach(l=>{const p=P(l.pid);p.stock+=sale?-l.base:l.base;if(!sale&&l.qty)p.bp=l.total/l.base});
+L.push(o);cart[k]=[];save();toast(t('ok'));render();if(sale)invoice(o.id)}
+function invoice(id){const s=db.sales.find(x=>x.id==id),p=Q(s.pid);
+$('#inv').innerHTML=`<div class="ov"><div class="card"><div class="noprint" style="text-align:right"><button class="btn" onclick="print()">${t('pdf')}</button> <button class="btn o" onclick="$('#inv').style.display='none'">${t('close')}</button></div>
+<h2 style="font-size:20px;text-align:center">PIYAS ENTERPRISE</h2><div style="text-align:center">${t('inv')} ${s.no} · ${s.date}</div><p>${t('party1')}: ${esc(p?.name||t('walk'))} ${esc(p?.phone||'')}<br>${p&&p.addr?t('addr')+': '+esc(p.addr):''}</p>
+<table><tr><th>${t('name')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('total')}</th></tr>${s.items.map(i=>`<tr><td>${esc(P(i.pid)?.name)}</td><td class="n">${N(i.qty)} ${i.unit}</td><td class="n">${F(i.price)}</td><td class="n">${F(i.total)}</td></tr>`).join('')}
+<tr><th colspan="3" class="n">${t('total')}</th><th class="n">${F(s.total)}</th></tr><tr><td colspan="3" class="n">${t('paid')}</td><td class="n">${F(s.paid)}</td></tr><tr><td colspan="3" class="n">${t('dueamt')}</td><td class="n">${F(s.total-s.paid)}</td></tr></table></div></div>`;$('#inv').style.display='block'}
+V.party=()=>`<div class="card"><h2>${t('party')}</h2><div class="f"><div><label>${t('name')}</label><input id="qn"></div><div><label>${t('phone')}</label><input id="qp"></div><div><label>${t('addr')}</label><input id="qa"></div>
+<div><label>${t('mode')}</label><select id="qt"><option value="c">${t('cust')}</option><option value="s">${t('supp')}</option></select></div></div><button class="btn" onclick="saveParty()">${t('save')}</button></div>
+<div class="card tw"><table><tr><th>${t('name')}</th><th>${t('addr')}</th><th>${t('phone')}</th><th>${t('mode')}</th><th class="n">${t('totalbuy')}</th><th>${t('tqty')}</th><th class="n">${t('paid')}</th><th class="n">${t('dueamt')}</th><th></th><th></th></tr>${db.parties.map(partyRow).join('')||`<tr><td>${t('empty')}</td></tr>`}</table></div>`;
+function saveParty(){const n=v('qn').trim();if(!n)return toast(t('fill'));db.parties.push({id:uid(),name:n,phone:v('qp'),addr:v('qa'),type:v('qt')});save();render()}
+function pstat(p){const L=(p.type=='c'?db.sales:db.purchases).filter(s=>s.pid==p.id),u={kg:0,ton:0,pcs:0};L.forEach(s=>s.items.forEach(i=>{u[i.unit]=(u[i.unit]||0)+i.qty}));const tot=sum(L,s=>s.total),b=bal(p);return{L,u,tot,due:Math.max(0,b),paid:tot-Math.max(0,b),full:b<=0.005}}
+function qtyStr(u){return[u.ton&&N(u.ton)+' TON',u.kg&&N(u.kg)+' KG',u.pcs&&N(u.pcs)+' PCS'].filter(Boolean).join(' · ')||'-'}
+function badge2(s){return s.L.length?`<span class="bd ${s.full?'ok':'no'}">${t(s.full?'fullpaid':'notpaid')}</span>`:'-'}
+function partyRow(p){const s=pstat(p);return `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.addr)}</td><td>${esc(p.phone)}</td><td>${t(p.type=='c'?'cust':'supp')}</td><td class="n">${F(s.tot)}</td><td>${qtyStr(s.u)}</td><td class="n grn">${F(s.paid)}</td><td class="n red">${F(s.due)}</td><td>${badge2(s)}</td><td><button class="btn o s" onclick="partyView('${p.id}')">${t('details')}</button> <button class="btn r s" onclick="delParty('${p.id}')">${t('del')}</button></td></tr>`}
+function partyView(id){const p=Q(id),s=pstat(p);const rows=s.L.map(x=>x.items.map((i,j)=>`<tr><td>${j?'':x.date}</td><td>${j?'':x.no}</td><td>${esc(P(i.pid)?.name)}</td><td class="n">${N(i.qty)} ${i.unit.toUpperCase()}</td><td class="n">${F(i.total)}</td><td class="n">${j?'':F(x.paid)}</td><td class="n red">${j?'':F(x.total-x.paid)}</td></tr>`).join('')).join('');
+$('#inv').innerHTML=`<div class="ov"><div class="card"><div class="noprint" style="text-align:right"><button class="btn" onclick="print()">${t('pdf')}</button> <button class="btn o" onclick="$('#inv').style.display='none'">${t('close')}</button></div><h2 style="font-size:20px">${esc(p.name)} ${badge2(s)}</h2><div>${t('addr')}: <b>${esc(p.addr||'-')}</b> · ${t('phone')}: ${esc(p.phone||'-')}</div><div class="g" style="margin:10px 0"><div class="k"><small>${t('totalbuy')}</small><b>${F(s.tot)}</b></div><div class="k"><small>${t('paid')}</small><b>${F(s.paid)}</b></div><div class="k"><small>${t('dueamt')}</small><b>${F(s.due)}</b></div></div><p>${t('tqty')}: <b>${qtyStr(s.u)}</b></p><div class="tw"><table><tr><th>${t('date')}</th><th>${t('inv')}</th><th>${t('item')}</th><th class="n">${t('qty')}</th><th class="n">${t('total')}</th><th class="n">${t('paid')}</th><th class="n">${t('dueamt')}</th></tr>${rows||`<tr><td>${t('empty')}</td></tr>`}</table></div></div></div>`;$('#inv').style.display='block'}
+function delParty(id){if(confirm(t('sure'))){db.parties=db.parties.filter(p=>p.id!=id);save();render()}}
+V.due0=()=>`<div class="card tw"><h2>${t('due')}</h2><table><tr><th>${t('name')}</th><th></th><th class="n">${t('dueamt')}</th><th>${t('amt')}</th><th></th></tr>
+${db.parties.filter(p=>bal(p)>0.005).map(p=>`<tr><td>${esc(p.name)}</td><td>${t(p.type=='c'?'cust':'supp')}</td><td class="n red">${F(bal(p))}</td><td><input id="d${p.id}" type="number" style="width:100px"></td><td><button class="btn s" onclick="settle('${p.id}')">${t(p.type=='c'?'recv1':'pay1')}</button></td></tr>`).join('')||`<tr><td>${t('empty')}</td></tr>`}</table></div>`;
+V.due=()=>{const L=db.parties.filter(p=>bal(p)>0.005).sort((a,b)=>bal(b)-bal(a));const W=[...db.sales.filter(s=>!s.pid&&s.total-s.paid>0.005).map(s=>({s,k:'c'})),...db.purchases.filter(s=>!s.pid&&s.total-s.paid>0.005).map(s=>({s,k:'s'}))];
+return `<div class="card tw"><h2>${t('due')}</h2><table><tr><th>${t('name')}</th><th>${t('addr')}</th><th>${t('phone')}</th><th>${t('mode')}</th><th class="n">${t('totalbuy')}</th><th class="n">${t('paid')}</th><th class="n">${t('dueamt')}</th><th>${t('amt')}</th><th></th></tr>${L.map(p=>{const s=pstat(p);return `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.addr)}</td><td>${esc(p.phone)}</td><td>${t(p.type=='c'?'cust':'supp')}</td><td class="n">${F(s.tot)}</td><td class="n grn">${F(s.paid)}</td><td class="n red"><b>${F(s.due)}</b></td><td><input id="d${p.id}" type="number" style="width:100px"></td><td><button class="btn s" onclick="settle('${p.id}')">${t(p.type=='c'?'recv1':'pay1')}</button> <button class="btn o s" onclick="partyView('${p.id}')">${t('details')}</button></td></tr>`}).join('')||`<tr><td>${t('empty')}</td></tr>`}</table></div>${W.length?`<div class="card tw"><h2>${t('walkdue')}</h2><table><tr><th>${t('inv')}</th><th>${t('date')}</th><th class="n">${t('dueamt')}</th><th>${t('name')}</th><th>${t('phone')}</th><th>${t('addr')}</th><th></th></tr>${W.map(({s,k})=>`<tr><td>${s.no}</td><td>${s.date}</td><td class="n red">${F(s.total-s.paid)}</td><td><input id="wn${s.id}" style="width:130px"></td><td><input id="wp${s.id}" style="width:110px"></td><td><input id="wa${s.id}" style="width:130px"></td><td><button class="btn s" onclick="assignWalk('${s.id}','${k}')">${t('save')}</button></td></tr>`).join('')}</table></div>`:''}`}
+function assignWalk(id,k){const s=(k=='c'?db.sales:db.purchases).find(x=>x.id==id),n=v('wn'+id).trim();if(!n)return toast(t('fill'));let p=db.parties.find(x=>x.type==k&&x.name.toLowerCase()==n.toLowerCase());if(!p){p={id:uid(),name:n,phone:v('wp'+id),addr:v('wa'+id),type:k};db.parties.push(p)}s.pid=p.id;save();render()}
+let dm=today().slice(0,7);
+V.dash=()=>{const m=x=>x.date.slice(0,7)==dm,S=db.sales.filter(m),B=db.purchases.filter(m),E=db.cash.filter(c=>c.type=='exp'&&m(c));const s=sum(S,x=>x.total),cg=sum(S,x=>sum(x.items,i=>i.cost)),e=sum(E,x=>x.amt),low=db.products.filter(p=>p.stock<=5);
+return `<div class="card"><label>${t('month')}</label><input type="month" value="${dm}" onchange="dm=this.value||dm;render()"></div><div class="g"><div class="k"><small>${t('month')} · ${t('sales')}</small><b>${F(s)}</b></div><div class="k"><small>${t('month')} · ${t('purch')}</small><b>${F(sum(B,x=>x.total))}</b></div><div class="k"><small>${t('month')} · ${t('gp')}</small><b>${F(s-cg)}</b></div><div class="k"><small>${t('month')} · ${t('exp')}</small><b>${F(e)}</b></div><div class="k"><small>${t('month')} · ${t('np')}</small><b>${F(s-cg-e)}</b></div><div class="k"><small>${t('stockVal')}</small><b>${F(sum(db.products,p=>p.stock*p.bp))}</b></div><div class="k"><small>${t('recv')}</small><b>${F(sum(db.parties.filter(p=>p.type=='c'),p=>Math.max(0,bal(p))))}</b></div><div class="k"><small>${t('pay')}</small><b>${F(sum(db.parties.filter(p=>p.type=='s'),p=>Math.max(0,bal(p))))}</b></div><div class="k"><small>${t('cashA')}</small><b>${F(acc('cash'))}</b></div><div class="k"><small>${t('bank')}</small><b>${F(acc('bank'))}</b></div></div><div class="card" style="margin-top:12px"><h2>${t('low')}</h2>${low.length?low.map(p=>`<div>${esc(p.name)} — <b class="red">${N(p.stock)} ${p.unit}</b></div>`).join(''):t('empty')}</div>`};
+function settle(id){const p=Q(id),a=+v('d'+id);if(!(a>0))return toast(t('fill'));db.cash.push({id:uid(),date:today(),acct:'cash',type:p.type=='c'?'in':'out',amt:a,note:p.name,pid:id});save();render()}
+V.cash=()=>`<div class="g"><div class="k"><small>${t('cashA')}</small><b>${F(acc('cash'))}</b></div><div class="k"><small>${t('bank')}</small><b>${F(acc('bank'))}</b></div></div>
+<div class="card" style="margin-top:12px"><div class="f"><div><label>${t('date')}</label><input id="cd" type="date" value="${today()}"></div><div><label>${t('acct')}</label><select id="ca"><option value="cash">${t('cashA')}</option><option value="bank">${t('bank')}</option></select></div>
+<div><label>${t('mode')}</label><select id="ct"><option value="in">${t('in')}</option><option value="out">${t('out')}</option><option value="exp">${t('exp')}</option></select></div>
+<div><label>${t('amt')}</label><input id="cm" type="number"></div><div><label>${t('note')}</label><input id="cn"></div></div><button class="btn" onclick="saveCash()">${t('save')}</button></div>
+<div class="card tw"><table>${db.cash.slice().reverse().slice(0,40).map(c=>`<tr><td>${c.date}</td><td>${t(c.acct=='cash'?'cashA':'bank')}</td><td>${t(c.type)}</td><td>${esc(c.note)}</td><td class="n ${c.type=='in'?'grn':'red'}">${F(c.amt)}</td></tr>`).join('')}</table></div>`;
+function saveCash(){const a=+v('cm');if(!(a>0))return toast(t('fill'));db.cash.push({id:uid(),date:v('cd'),acct:v('ca'),type:v('ct'),amt:a,note:v('cn')});save();render()}
+let rp='day',rd=today();
+V.rep=()=>{const n=rp=='day'?10:rp=='month'?7:4,m=x=>x.date.slice(0,n)==rd.slice(0,n);const S=db.sales.filter(m),B=db.purchases.filter(m),E=db.cash.filter(c=>c.type=='exp'&&m(c));
+const s=sum(S,x=>x.total),cg=sum(S,x=>sum(x.items,i=>i.cost)),e=sum(E,x=>x.amt);
+return `<div class="card"><div class="f"><div><label>${t('mode')}</label><select onchange="rp=this.value;render()">${opt([['day',t('day')],['month',t('month')],['year',t('year')]],rp)}</select></div><div><label>${t('date')}</label><input type="date" value="${rd}" onchange="rd=this.value;render()"></div></div>
+<div class="g"><div class="k"><small>${t('sales')}</small><b>${F(s)}</b></div><div class="k"><small>${t('purch')}</small><b>${F(sum(B,x=>x.total))}</b></div><div class="k"><small>${t('cogs')}</small><b>${F(cg)}</b></div><div class="k"><small>${t('gp')}</small><b>${F(s-cg)}</b></div><div class="k rd"><small>${t('exp')}</small><b>${F(e)}</b></div><div class="k ${s-cg-e<0?'rd':''}"><small>${t('np')}</small><b>${F(s-cg-e)}</b></div></div>
+<p><button class="btn o" onclick="print()">${t('pdf')}</button></p></div>`};
+V.set=()=>`<div class="card"><h2>${t('set')}</h2><p><button class="btn" onclick="backup()">${t('bk')}</button></p><p><label>${t('rs')}</label><input type="file" accept=".json" onchange="restore(this.files[0])"></p>
+<label>${t('url')}</label><input id="su" value="${esc(db.set.url)}" placeholder="https://xxx.workers.dev"><p><button class="btn o" onclick="db.set.url=v('su').trim();save();pull()">${t('syncnow')}</button></p></div>`;
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='piyas-backup-'+today()+'.json';a.click()}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products)throw 0;d.set=d.set||{};d.set.url=db.set.url;db=d;save();render();toast(t('ok'))}catch(e){toast('Invalid file')}};r.readAsText(f)}
+render();pull();
+</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(function(){});}</script></body></html>
